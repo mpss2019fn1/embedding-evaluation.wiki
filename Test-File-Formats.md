@@ -123,3 +123,60 @@ configuration:
 
 
 ```
+
+## Test Sets
+
+### Similarity
+
+Schema:
+```
+a [:string], b [:string], is_similar [:boolean]
+```
+
+Example:
+```
+cake, muffin, true
+car, tree, false
+```
+
+### Analogy
+
+Schema:
+```
+a [:string], b [:string]
+```
+
+Example:
+```
+Berlin, Germany
+Paris, France
+```
+
+### Neighborhood
+
+Schema:
+```
+a [:string], group_id [:int], is_similar [:boolean]
+```
+
+Example:
+```
+cake, 1, true
+muffing, 1, true
+car, 2, false
+tree, 2, false
+```
+
+### Outlier Detection
+
+Schema:
+```
+a [:string], group_id [:int], is_outlier [:boolean]
+```
+
+Example:
+```
+cake, 1, false
+muffin, 1, false
+car, 1, true
+```
