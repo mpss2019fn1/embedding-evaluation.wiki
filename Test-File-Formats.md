@@ -2,64 +2,73 @@
 
 ### Schema
 ```yaml
-definitions:
+configuration:
+    type: object
+    required:
+        - task_configurations
+        - categories
+    properties:
+        task_configurations:
+            type: array
+            items:
+                $ref: '#/task_configuration'
+        categories:
+            type: array
+            items:
+                $ref: '#/category'
+            
+task_configuration:
+    type: object
+    required:
+        - type
+        - enabled
+    properties:
+        type:
+            type: string
+            enum: [similarity, analogy, neighborhood, outlier_detection]
+        enabled:
+            type: boolean            
 
-  configuration:
+category:
     type: object
     required:
-      - task_configurations
-      - tests
+        - name
+        - enabled
+        - tasks
+        - categories
     properties:
-      task_configurations:
-        type: array
-        items:
-          $ref: '#/definitions/task_configuration'
-      tests:
-        type: array
-        items:
-          $ref: '#/definitions/category'
-        
-  task_configuration:
+        name:
+            type: string
+        enabled:
+            type: boolean
+        tasks:
+            type: array
+            items:
+                $ref: '#/task'
+        categories:
+            type: array
+            items:
+                $ref: '#/category'
+
+task:
     type: object
     required:
-      - enabled
+        - name
+        - type
+        - metric
+        - test_set
     properties:
-      enabled:
-        type: boolean      
-  
-  category:
-    type: object
-    required:
-      - enabled
-      - tasks
-      - categories
-    properties:
-      enabled:
-        type: boolean
-      tasks:
-        type: array
-        items:
-          $ref: '#/definitions/task'
-      categories:
-        type: array
-        items:
-          $ref: '#/definitions/category'
-  
-  task:
-    type: object
-    required:
-      - name
-      - metric
-      - test_set
-    properties:
-      name:
-        type: string
-      metric:
-        type: string
-        enum: [cosine, euclidean]
-      test_set:
-        type: string
-        description: Path to local test-set file.
+        name:
+            type: string
+        type:
+            type: string
+            enum: [similarity, analogy, neighborhood, outlier_detection]
+        metric:
+            type: string
+            enum: [cosine, euclidean]
+        test_set:
+            type: string
+            description: Path to local test-set file.
 ```
 
 ### Example
@@ -67,61 +76,74 @@ definitions:
 ```yaml
 configuration:
     task_configurations:
-        - similarity:
+        - task_configuration: 
+            type: similarity
             enabled: true
-        - analogy:
+        - task_configuration:
+            type: analogy
             enabled: true
-        - neighborhood:
+        - task_configuration:
+            type: neighborhood
             enabled: false
-        - outlier_detection:
+        - task_configuration:
+            type: outlier_detection
             enabled: true
-    tests:
-        - {{category_name_#1}}:
+    categories:
+        - category:
+            name: {{category_name_#1}}
             enabled: true
             tasks:
-                - similarity:
+                - task:
                     name: {{similarity_task_name_#1}}
+                    type: similarity
                     metric: cosine
                     test_set: {{path_to_test_set_#1}}
-                - similarity:
+                - task:
                     name: {{similarity_task_name_#2}}
+                    type: similarity
                     metric: euclidean
                     test_set: {{path_to_test_set_#2}}
-                - analogy:
+                - task:
                     name: {{analogy_task_name_#1}}
+                    type: analogy
                     metric: cosine
                     test_set: {{path_to_test_set_#3}}
             categories:
-                - {{sub_category_name_#1}}:
+                - category:
+                    name: {{sub_category_name_#1}}
                     enabled: false
                     tasks:
-                        - neighborhood:
+                        - task:
                             name: {{neighborhood_task_name_#1}}
+                            type: neighborhood
                             metric: euclidean
                             test_set: {{path_to_test_set_#4}}
                     categories:
-                - {{sub_category_name_#2}}:
+                - category:
+                    name: {{sub_category_name_#2}}
                     enabled: true
                     tasks:
-                        - outlier_detection:
+                        - task:
                             name: {{outlier_detection_task_name_#1}}
+                            type: outlier_detection
                             metric: cosine
                             test_set: {{path_to_test_set_#5}}
                     categories:
-        - {{category_name_#2}}:
+        - category:
+            name: {{category_name_#2}}
             enabled: false
             tasks:
             categories:
-                - {{sub_category_name_#3}}:
+                - category:
+                    name: {{sub_category_name_#3}}
                     enabled: true
                     tasks:
-                        - similarity:
+                        - task:
                             name: {{similarity_task_name_#3}}
+                            type: similarity
                             metric: euclidean
                             test_set: {{path_to_test_set_#6}}
                     categories:
-
-
 ```
 
 ## Test Sets
